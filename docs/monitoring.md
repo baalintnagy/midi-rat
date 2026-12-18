@@ -1,7 +1,7 @@
 # Monitor the current physical inputs
 
-[wmm-application-monitor.yaml](../config/wmm-application-monitor.yaml) binds all eight
-currently discovered WinMM inputs other than `postSSA` and `postSSB`.
+[wmm-application-monitor.yaml](../config/wmm-application-monitor.yaml) binds four WinMM
+inputs from the Hammer 88 Pro and three from the Launchpad Pro MK3.
 [network-monitor.yaml](../config/network-monitor.yaml) routes those inputs through
 a filter that blocks every `CLOCK` message. All other messages pass through the
 internal `monitor-input` bus to a [chord observer](chord-module.md) and a message
@@ -33,7 +33,7 @@ From the repository directory, run the already-built JAR with the installed JDK 
 
 ```powershell
 Set-Location C:\develop\gitrepos\midi-rat
-& 'C:\Java\jdk25\bin\java.exe' --enable-native-access=ALL-UNNAMED -jar .\target\midi-rat-0.5.0.jar --config .\config\wmm-application-monitor.yaml
+& 'C:\Java\jdk25\bin\java.exe' --enable-native-access=ALL-UNNAMED -jar .\target\midi-rat-0.6.0.jar --config .\config\wmm-application-monitor.yaml
 ```
 
 Alternatively, use the packaged launcher and its bundled Java runtime:
@@ -106,7 +106,7 @@ payload log to disk.
 To validate the files without opening devices or starting the UI:
 
 ```powershell
-& 'C:\Java\jdk25\bin\java.exe' --enable-native-access=ALL-UNNAMED -jar .\target\midi-rat-0.5.0.jar --config .\config\wmm-application-monitor.yaml --validate
+& 'C:\Java\jdk25\bin\java.exe' --enable-native-access=ALL-UNNAMED -jar .\target\midi-rat-0.6.0.jar --config .\config\wmm-application-monitor.yaml --validate
 ```
 
 To rebuild the JAR without invoking native/app-image packaging:
@@ -135,11 +135,10 @@ because it does not accept interactive terminal input.
 ## Windows MIDI Services monitor
 
 [wms-application-monitor.yaml](../config/wms-application-monitor.yaml)
-selects `windows-midi-services`. It binds the current machine's eight physical
-input/group ports by their discovered stable IDs: Hammer 88 Pro groups 1–4,
-Launchpad Pro MK3 groups 1–3, and MOTU M Series MIDI group 1. `postSSA` and `postSSB`
-are excluded. It shares `network-monitor.yaml`, including the CLOCK blacklist,
-monitor history, and color settings.
+selects `windows-midi-services`. It binds Hammer 88 Pro groups 1–4 and Launchpad Pro
+MK3 groups 1–3 by their discovered stable IDs.
+It shares `network-monitor.yaml`, including the CLOCK blacklist, monitor history,
+and color settings.
 
 Stop the running WinMM application and start the Services configuration:
 
